@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chandan Web Studio - Modern Web Experiences</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #050a14;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --primary: #00ff88;
+            --secondary: #3399ff;
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        /* Premium Ambient Glow Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 20%, rgba(160, 32, 240, 0.15), transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 80% 80%, rgba(0, 255, 136, 0.1), transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            background: transparent;
+            width: 100%;
+        }
+
+        .navbar.scrolled {
+            background: rgba(5, 10, 20, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            padding: 0.9rem 5%;
+        }
+
+        .logo {
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* FIX 2: Hero Section - Reduced vertical space, added background image */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hero background image with subtle blur and low opacity */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1920&q=80') center/cover no-repeat;
+            opacity: 0.12;
+            filter: blur(2px);
+            z-index: 0;
+        }
+
+        /* Cinematic vignette effect */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(5, 10, 20, 0.95) 0%,
+                rgba(5, 10, 20, 0.7) 15%,
+                rgba(5, 10, 20, 0.3) 40%,
+                rgba(5, 10, 20, 0.3) 60%,
+                rgba(5, 10, 20, 0.7) 85%,
+                rgba(5, 10, 20, 0.95) 100%
+            );
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+            padding: 0 1rem;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        /* FIX 6: Responsive Typography */
+        .hero h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        /* FIX 3: Button spacing and responsive stacking */
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #00cc6f);
+            color: #000;
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            border: 2px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        /* FIX 4: Hero Feature Cards - utilizing space better */
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .hero-feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .hero-feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.15);
+        }
+
+        .hero-feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .hero-feature-card h3 {
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-feature-card p {
+            font-size: clamp(0.8rem, 2vw, 0.85rem);
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title h2 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+            color: var(--text-secondary);
+        }
+
+        /* FIX 1: Features Section - Responsive Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 2.2rem;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+            overflow: hidden;
+            background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 10, 20, 0.85);
+            z-index: 0;
+            transition: background 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            background: rgba(5, 10, 20, 0.75);
+        }
+
+        .feature-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+            z-index: 1;
+        }
+
+        .feature-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.2);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            font-size: clamp(2.2rem, 5vw, 2.8rem);
+            margin-bottom: 1.3rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card h3 {
+            font-size: clamp(1.2rem, 3vw, 1.4rem);
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 2.2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .service-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+            overflow: hidden;
+            background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(5, 10, 20, 0.88);
+            z-index: 0;
+            transition: background 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            background: rgba(5, 10, 20, 0.78);
+        }
+
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 70px rgba(51, 153, 255, 0.2);
+            border-color: var(--secondary);
+        }
+
+        .service-icon {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            margin-bottom: 1.8rem;
+            color: #000;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card h3 {
+            font-size: clamp(1.3rem, 3.5vw, 1.6rem);
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: 2.5rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .project-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(0, 255, 136, 0.25);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(51, 153, 255, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            background-image: url('https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .project-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover .project-image::after {
+            opacity: 1;
+        }
+
+        .project-content {
+            padding: 1.8rem;
+            position: relative;
+            background: rgba(5, 10, 20, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .project-content h3 {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-weight: 700;
+            margin-bottom: 0.9rem;
+        }
+
+        .project-content p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.3rem;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 20px;
+            font-size: clamp(0.75rem, 2vw, 0.82rem);
+            color: var(--primary);
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: 3.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .about-text {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s ease;
+        }
+
+        .about-text.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .about-text h3 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 800;
+            margin-bottom: 1.3rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+            line-height: 1.9;
+            margin-bottom: 1.3rem;
+        }
+
+        .about-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 2.8rem;
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s ease;
+        }
+
+        .about-card.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .stat-item {
+            margin-bottom: 1.8rem;
+        }
+
+        .stat-number {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: 3.5rem;
+        }
+
+        .contact-info {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s ease;
+        }
+
+        .contact-info.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .contact-info h3 {
+            font-size: clamp(1.8rem, 4vw, 2.3rem);
+            font-weight: 800;
+            margin-bottom: 1.3rem;
+        }
+
+        .contact-info p {
+            color: var(--text-secondary);
+            font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.3rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: #000;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-details p {
+            margin: 0;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.9rem;
+            margin-top: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: #000;
+            transform: translateY(-4px);
+        }
+
+        .contact-form {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 2.8rem;
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s ease;
+            width: 100%;
+        }
+
+        .contact-form.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(0.9rem, 2.5vw, 0.95rem);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, var(--primary), #00cc6f);
+            color: #000;
+            border: none;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3.5rem 5% 1.8rem;
+            border-top: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+    .footer-section h3 {
+    font-size: clamp(1.2rem, 3vw, 1.4rem);
+    font-weight: 700;
+    margin-bottom: 1.3rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+        .footer-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 0.9rem;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.8rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+        }
+
+        /* Legal Sections */
+        .legal-section {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: clamp(1.5rem, 4vw, 2.8rem);
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        .legal-section h3 {
+            font-size: clamp(1.5rem, 4vw, 1.9rem);
+            font-weight: 700;
+            margin-bottom: 1.8rem;
+            color: var(--primary);
+        }
+
+        .legal-section h4 {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            font-weight: 600;
+            margin-top: 1.8rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .legal-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.3rem;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        .legal-section ul {
+            margin-left: 1.8rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .legal-section ul li {
+            margin-bottom: 0.7rem;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        /* FIX 1: Mobile Responsive Overrides */
+        @media (max-width: 968px) {
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 300px;
+                height: 100vh;
+                background: rgba(5, 10, 20, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 8rem 2rem 2rem;
+                transition: right 0.4s ease;
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            }
+/* --- Mobile Swipe Feature --- */
+@media (max-width: 768px) {
+    /* Grids ko Flexbox mein badalna swipe ke liye */
+    .features-grid, .services-grid, .projects-grid {
+        display: flex !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory; /* Smooth snapping effect */
+        gap: 20px;
+        padding: 20px 5% 40px !important;
+        scrollbar-width: none; /* Firefox se scrollbar hatane ke liye */
+        -ms-overflow-style: none; /* IE se hatane ke liye */
+    }
+
+    /* Chrome aur Safari se scrollbar hatane ke liye */
+    .features-grid::-webkit-scrollbar, 
+    .services-grid::-webkit-scrollbar, 
+    .projects-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Har card ki width set karna taaki wo swipe ho sake */
+    .feature-card, .service-card, .project-card {
+        min-width: 85% !important; /* Agla card thoda dikhega taaki user swipe kare */
+        scroll-snap-align: center;
+        margin-bottom: 0 !important;
+    }
+}
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 100vh;
+                padding: 7rem 5% 2rem;
+            }
+
+            /* FIX 3: Buttons stack vertically on mobile */
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .hero-features {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 5%;
+            }
+
+            .about-content,
+            .contact-container,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 1rem 5%;
+            }
+
+            .navbar.scrolled {
+                padding: 0.8rem 5%;
+            }
+
+            section {
+                padding: 3rem 5%;
+            }
+
+            .hero {
+                padding: 6rem 5% 2rem;
+            }
+
+            .feature-card,
+            .service-card {
+                padding: 1.5rem;
+            }
+
+            .contact-form {
+                padding: 1.8rem;
+            }
+
+            .legal-section {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Chandan Web Studio</div>
+        <ul class="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Professional Web Design with Scalable Frontend Solutions</h1>
+            <p>Clean UI. Smart Code. Real Results.</p>
+            <div class="cta-buttons">
+                <a href="#services" class="btn btn-primary">View Services</a>
+                <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+            
+            <!-- Hero Feature Cards -->
+            <div class="hero-features">
+                <div class="hero-feature-card">
+                    <span class="hero-feature-icon">⚡</span>
+                    <h3>Fast & Responsive</h3>
+                    <p>Optimized for mobile-first users</p>
+                </div>
+                <div class="hero-feature-card">
+                    <span class="hero-feature-icon">🎨</span>
+                    <h3>Modern UI</h3>
+                    <p>Clean dark UI with glass effects</p>
+                </div>
+                <div class="hero-feature-card">
+                    <span class="hero-feature-icon">🤖</span>
+                    <h3>AI-Assisted</h3>
+                    <p>Smart workflows with AI support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="section-title fade-in">
+            <h2>Why Work With Me</h2>
+            <p>Quality and attention to detail in every project</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                <h3>Modern UI Design</h3>
+                <p>Creating beautiful, intuitive interfaces that users love. Every pixel matters in the design philosophy.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Responsive Development</h3>
+                <p>Seamless experiences across all devices. Your website will look perfect on desktop, tablet, and mobile.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Smooth Animations</h3>
+                <p>Bringing your website to life with elegant micro-interactions and smooth transitions that engage users.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h3>User-Friendly Experience</h3>
+                <p>Focusing on usability and accessibility to ensure every visitor has a positive experience on your site.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-title fade-in">
+            <h2>Services</h2>
+            <p>Comprehensive solutions for your digital needs</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                <h3>Website Design</h3>
+                <p>Custom website designs tailored to your brand identity. Creating visually stunning websites that convert visitors into customers.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-pencil-ruler"></i></div>
+                <h3>UI/UX Design</h3>
+                <p>User-centered design approach focusing on intuitive navigation and delightful user experiences that keep visitors engaged.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-code"></i></div>
+                <h3>Frontend Development</h3>
+                <p>Clean, efficient code that brings designs to life. Building fast, responsive, and accessible web applications.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-file-code"></i></div>
+                <h3>Landing Page Creation</h3>
+                <p>High-converting landing pages designed to capture leads and drive action. Perfect for campaigns and product launches.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-tablet-alt"></i></div>
+                <h3>Mobile-First Design</h3>
+                <p>Prioritizing mobile experiences to ensure your site performs flawlessly on smartphones and tablets first.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Performance Optimization</h3>
+                <p>Lightning-fast load times and smooth interactions. Optimizing every aspect for peak performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-title fade-in">
+            <h2>Featured Projects</h2>
+            <p>A glimpse of recent work</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="project-content">
+                    <h3>Corporate Website UI</h3>
+                    <p>Complete redesign of a corporate website with focus on professionalism and user experience.</p>
+                    <span class="project-tag">UI Design</span>
+                    <span class="project-tag">Development</span>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <div class="project-content">
+                    <h3>Startup Landing Page</h3>
+                    <p>Modern, conversion-focused landing page for a tech startup. Clean design with smooth animations and strong CTAs.</p>
+                    <span class="project-tag">Landing Page</span>
+                    <span class="project-tag">Animation</span>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <div class="project-image">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="project-content">
+                    <h3>Portfolio Design</h3>
+                    <p>Creative portfolio website for a digital artist. Showcasing work beautifully with an elegant, minimalist approach.</p>
+                    <span class="project-tag">Portfolio</span>
+                    <span class="project-tag">Creative</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-title fade-in">
+            <h2>About</h2>
+            <p>Building quality digital experiences</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text fade-in">
+                <h3>Crafting Digital Excellence</h3>
+                <p>I specialize in creating modern, user-focused web experiences that combine beautiful design with clean, efficient code. Every project is an opportunity to deliver something exceptional.</p>
+                <p>My approach blends traditional design principles with AI-assisted workflows to deliver high-quality results efficiently. From startups to established businesses, I bring dedication and expertise to every project.</p>
+                <p>I'm committed to staying current with design trends and web technologies to create solutions that look great and perform flawlessly across all devices.</p>
+            </div>
+            <div class="about-card fade-in">
+                <div class="stat-item">
+                    <span class="stat-number">20+</span>
+                    <span class="stat-label">Projects Completed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Client Satisfaction</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">Happy Clients</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">AI+</span>
+                    <span class="stat-label">Enhanced Workflow</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-title fade-in">
+            <h2>Get In Touch</h2>
+            <p>Let's discuss your next project</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info fade-in">
+                <h3>Ready to Start Your Project?</h3>
+                <p>Whether you have a project in mind or just want to chat about possibilities, I'm here to help. Let's create something amazing together.</p>
+                
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <p>hello@chandandigital.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                    <div class="contact-details">
+                        <h4>Availability</h4>
+                        <p>Available for freelance projects<br>Response within 24 hours</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+                    <a href="#" class="social-link" aria-label="Behance"><i class="fab fa-behance"></i></a>
+                </div>
+            </div>
+
+            <form class="contact-form fade-in" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Terms & Conditions -->
+    <section id="terms" style="padding-top: 4rem;">
+        <div class="section-title fade-in">
+            <h2>Terms & Conditions</h2>
+        </div>
+        <div class="legal-section fade-in">
+            <h3>Terms of Service</h3>
+            <p><strong>Last Updated:</strong> January 21, 2026</p>
+            
+            <h4>1. Services Provided</h4>
+            <p>Chandan Digital provides web design, UI/UX design, and frontend development services on a freelance basis. All projects are subject to the terms outlined in individual project agreements.</p>
+
+            <h4>2. Project Terms</h4>
+            <p>Each project includes:</p>
+            <ul>
+                <li>Clearly defined scope and deliverables in a written agreement</li>
+                <li>Agreed timeline and payment schedule</li>
+                <li>Specified number of revision rounds</li>
+                <li>Client responsibility for providing content and timely feedback</li>
+            </ul>
+
+            <h4>3. Payment</h4>
+            <p>Standard payment terms:</p>
+            <ul>
+                <li>50% deposit required before work begins</li>
+                <li>Remaining 50% due upon project completion</li>
+                <li>Payment via agreed methods (PayPal, bank transfer, etc.)</li>
+                <li>Late payments may delay project delivery</li>
+            </ul>
+
+            <h4>4. Intellectual Property</h4>
+            <p>Upon full payment, clients receive ownership of final deliverables. I retain the right to showcase completed work in my portfolio unless otherwise agreed. Preliminary designs and unused concepts remain my intellectual property.</p>
+
+            <h4>5. Revisions</h4>
+            <p>Each project includes a specified number of revision rounds. Additional revisions beyond the agreed scope will be quoted separately.</p>
+
+            <h4>6. Timeline</h4>
+            <p>Project timelines are estimates provided in good faith. Delays due to late feedback or content provision may extend delivery dates accordingly.</p>
+
+            <h4>7. Cancellation</h4>
+            <p>Either party may cancel with written notice. Deposits are non-refundable. Clients are responsible for payment for work completed up to the cancellation date.</p>
+
+            <h4>8. Limitation of Liability</h4>
+            <p>Services are provided "as is" without warranties. I am not liable for any indirect damages arising from the use of delivered work.</p>
+
+            <h4>9. Contact</h4>
+            <p>For questions about these terms, please contact me at hello@chandandigital.com</p>
+        </div>
+    </section>
+
+    <!-- Privacy Policy -->
+    <section id="privacy" style="padding-top: 2rem;">
+        <div class="section-title fade-in">
+            <h2>Privacy Policy</h2>
+        </div>
+        <div class="legal-section fade-in">
+            <h3>Privacy Policy</h3>
+            <p><strong>Last Updated:</strong> January 21, 2026</p>
+            
+            <h4>1. Information Collection</h4>
+            <p>When you contact me through this website, I collect:</p>
+            <ul>
+                <li>Name and email address</li>
+                <li>Project details and requirements you provide</li>
+                <li>Basic website analytics (page views, browser type)</li>
+            </ul>
+
+            <h4>2. How I Use Your Information</h4>
+            <p>Your information is used to:</p>
+            <ul>
+                <li>Respond to your inquiries</li>
+                <li>Provide requested services</li>
+                <li>Improve website functionality</li>
+                <li>Send project updates (only for active clients)</li>
+            </ul>
+
+            <h4>3. Information Sharing</h4>
+            <p>I do not sell, trade, or share your personal information with third parties except as necessary to provide services (e.g., payment processing) or as required by law.</p>
+
+            <h4>4. Data Security</h4>
+            <p>I implement reasonable security measures to protect your information. However, no method of transmission over the internet is 100% secure.</p>
+
+            <h4>5. Cookies</h4>
+            <p>This website may use cookies for basic analytics. You can disable cookies in your browser settings.</p>
+
+            <h4>6. Your Rights</h4>
+            <p>You have the right to:</p>
+            <ul>
+                <li>Request access to your personal information</li>
+                <li>Request correction of inaccurate information</li>
+                <li>Request deletion of your information</li>
+                <li>Opt-out of communications</li>
+            </ul>
+
+            <h4>7. Third-Party Links</h4>
+            <p>This website may contain links to third-party sites. I am not responsible for their privacy practices.</p>
+
+            <h4>8. Children's Privacy</h4>
+            <p>This website is not intended for children under 13. I do not knowingly collect information from children.</p>
+
+            <h4>9. Changes to This Policy</h4>
+            <p>I may update this privacy policy occasionally. Changes will be posted on this page with an updated date.</p>
+
+            <h4>10. Contact</h4>
+            <p>For privacy-related questions, contact me at hello@chandandigital.com</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Chandan Digital</h3>
+                <p>Specializing in modern, user-focused web experiences that combine beautiful design with clean, efficient code.</p>
+                <p style="margin-top: 1.5rem;">Transform your digital presence with quality design and development.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#services">Website Design</a></li>
+                    <li><a href="#services">UI/UX Design</a></li>
+                    <li><a href="#services">Frontend Development</a></li>
+                    <li><a href="#services">Landing Pages</a></li>
+                    <li><a href="#services">Mobile Design</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul class="footer-links">
+                    <li><a href="#terms">Terms & Conditions</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                </ul>
+                <h3 style="margin-top: 2rem;">Contact</h3>
+                <p>hello@chandandigital.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Chandan Digital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle with smooth animation
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Scroll reveal animation with Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in, .feature-card, .service-card, .project-card, .section-title, .about-text, .about-card, .contact-info, .contact-form, .legal-section').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contact form submission with animation
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const submitBtn = contactForm.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Sending...';
+            submitBtn.style.opacity = '0.7';
+            submitBtn.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                submitBtn.textContent = 'Message Sent! ✓';
+                submitBtn.style.background = 'linear-gradient(135deg, var(--primary), #00cc6f)';
+                
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.style.opacity = '1';
+                    submitBtn.disabled = false;
+                    contactForm.reset();
+                }, 2500);
+            }, 1500);
+        });
+
+        // Add stagger effect to cards for smooth sequential animation
+        const addStaggerEffect = (selector, delay = 120) => {
+            document.querySelectorAll(selector).forEach((el, index) => {
+                el.style.transitionDelay = `${index * delay}ms`;
+            });
+        };
+
+        addStaggerEffect('.feature-card', 130);
+        addStaggerEffect('.service-card', 130);
+        addStaggerEffect('.project-card', 130);
+        addStaggerEffect('.hero-feature-card', 100);
+
+        // Button press animation for better UX feedback
+        document.querySelectorAll('.btn, .submit-btn').forEach(btn => {
+            btn.addEventListener('mousedown', function() {
+                this.style.transform = this.style.transform.includes('translateY') 
+                    ? this.style.transform.replace(/scale\([^)]*\)/, 'scale(0.95)')
+                    : 'scale(0.95)';
+            });
+            
+            btn.addEventListener('mouseup', function() {
+                this.style.transform = this.style.transform.replace(/scale\([^)]*\)/, '');
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = this.style.transform.replace(/scale\([^)]*\)/, '');
+            });
+        });
+
+        // Subtle parallax effect for hero section
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const scrolled = window.pageYOffset;
+                    const heroContent = document.querySelector('.hero-content');
+                    if (heroContent && scrolled < window.innerHeight) {
+                        heroContent.style.transform = `translateY(${scrolled * 0.2}px)`;
+                        heroContent.style.opacity = Math.max(0.3, 1 - (scrolled / (window.innerHeight * 0.8)));
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Add subtle hover glow effect to cards
+        document.querySelectorAll('.feature-card, .service-card, .project-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+        });
+
+        // Console message for developers
+        console.log('%c👋 Built with Chandan Digital', 'color: #00ff88; font-size: 16px; font-weight: bold;');
+        console.log('%cModern Web Experiences, Built with Precision', 'color: #3399ff; font-size: 12px;');
+    </script>
+
+</body>
+</html>
